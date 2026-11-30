@@ -170,7 +170,7 @@ jobs:
 
           # Sign the package with Anaconda
           anaconda upload --user nikhil.sunder --force $CONDA_PACKAGE
-          
+
   update-feedstock:
     name: Update Conda-Forge Feedstock
     needs: build

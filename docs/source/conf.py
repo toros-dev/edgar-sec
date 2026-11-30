@@ -11,29 +11,29 @@ import os
 import sys
 
 # -- Project information -----------------------------------------------------
-project = 'edgar-sec'
-copyright = '2025, Nikhil Sunder'
-author = 'Nikhil Sunder'
-release = '2.0.1'
+project = "edgar-sec"
+copyright = "2025, Nikhil Sunder"
+author = "Nikhil Sunder"
+release = "2.0.1"
 
 # -- General configuration ---------------------------------------------------
 extensions = [
-    'sphinx.ext.autodoc',
-    'sphinx.ext.napoleon',
-    'sphinx.ext.viewcode',
-    'sphinx_autodoc_typehints',
-    'myst_parser',
-    'sphinxcontrib.googleanalytics',
-    'sphinx_sitemap',
-    'sphinxext.opengraph',
-    'sphinx.ext.intersphinx',
-    'sphinx.ext.autosummary',
-    'sphinx.ext.inheritance_diagram',
-    'sphinx.ext.graphviz',
-    'sphinx.ext.extlinks',
-    'sphinx.ext.doctest',
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.viewcode",
+    "sphinx_autodoc_typehints",
+    "myst_parser",
+    "sphinxcontrib.googleanalytics",
+    "sphinx_sitemap",
+    "sphinxext.opengraph",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.autosummary",
+    "sphinx.ext.inheritance_diagram",
+    "sphinx.ext.graphviz",
+    "sphinx.ext.extlinks",
+    "sphinx.ext.doctest",
     "sphinx_design",
-    'pydata_sphinx_theme',
+    "pydata_sphinx_theme",
 ]
 
 # myst
@@ -49,10 +49,10 @@ myst_enable_extensions = [
 myst_heading_anchors = 4
 
 # path
-sys.path.insert(0, os.path.abspath('../..'))
+sys.path.insert(0, os.path.abspath("../.."))
 
 # google analytics
-googleanalytics_id = 'G-HM6ZC88602'
+googleanalytics_id = "G-HM6ZC88602"
 googleanalytics_enabled = True
 
 # sitemap
@@ -60,7 +60,7 @@ sitemap_filename = "sitemap.xml"
 sitemap_url_scheme = "{link}"
 
 # html
-html_baseurl = 'https://nikhilxsunder.github.io/edgar-sec/'
+html_baseurl = "https://nikhilxsunder.github.io/edgar-sec/"
 html_theme = "pydata_sphinx_theme"
 html_theme_options = {
     "logo": {
@@ -70,7 +70,7 @@ html_theme_options = {
     "header_links_before_dropdown": 5,
     "navbar_start": ["navbar-logo"],
     "navbar_center": ["navbar-nav"],
-    "navbar_end": [ "navbar-icon-links"],
+    "navbar_end": ["navbar-icon-links"],
     "icon_links": [
         {
             "name": "GitHub",
@@ -121,7 +121,7 @@ html_theme_options = {
         </div>
     """,
 }
-html_static_path = ['_static']
+html_static_path = ["_static"]
 html_title = "edgar-sec"
 html_favicon = "_static/edgar-sec-favicon.ico"
 html_logo = "_static/edgar-sec-logo.png"
@@ -131,31 +131,31 @@ html_context = {
     "github_version": "main",
     "doc_path": "docs/source",
 }
-html_meta ={
+html_meta = {
     "description": "A feature-rich python-package for interacting with the US Securities and Exchange Commission API: EDGAR",
-    "keywords": "edgar, sec, api, financial data, economic data, data analysis, data science"
+    "keywords": "edgar, sec, api, financial data, economic data, data analysis, data science",
 }
 html_js_files = [
-    'json_ld.js',
+    "json_ld.js",
 ]
 html_show_copyright = True
-html_last_updated_fmt = '%b %d, %Y'
+html_last_updated_fmt = "%b %d, %Y"
 
-templates_path = ['_templates']
+templates_path = ["_templates"]
 
 # autodocs
 autodoc_default_options = {
-    'members': True,
-    'undoc-members': True,
-    'show-inheritance': True,
+    "members": True,
+    "undoc-members": True,
+    "show-inheritance": True,
 }
 autodoc_typehints = "description"
 autodoc_typehints_format = "short"
 
 # md/rst
 source_suffix = {
-    '.rst': 'restructuredtext',
-    '.md': 'markdown',
+    ".rst": "restructuredtext",
+    ".md": "markdown",
 }
 
 # opengraph
@@ -173,7 +173,7 @@ ogp_enable_meta_description = True
 
 # intersphinx
 intersphinx_mapping = {
-    'python': ('https://docs.python.org/3', None),
+    "python": ("https://docs.python.org/3", None),
     "tenacity": ("https://tenacity.readthedocs.io/en/latest/", None),
     "sphinx": ("https://www.sphinx-doc.org/en/master/", None),
 }
@@ -183,7 +183,10 @@ autosummary_generate = True
 
 # extlinks
 extlinks = {
-    'python-doc': ('https://docs.python.org/3/library/%s', 'Python Docs: %s'),
-    'edgar-api': ('https://www.sec.gov/search-filings/edgar-application-programming-interfaces', 'EDGAR API Docs: %s'),
-    'github': ('https://github.com/nikhilxsunder/edgar-sec/%s', 'GitHub: %s'),
+    "python-doc": ("https://docs.python.org/3/library/%s", "Python Docs: %s"),
+    "edgar-api": (
+        "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "EDGAR API Docs: %s",
+    ),
+    "github": ("https://github.com/nikhilxsunder/edgar-sec/%s", "GitHub: %s"),
 }

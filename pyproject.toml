@@ -1,73 +1,152 @@
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.poetry]
+[project]
 name = "edgar-sec"
-version = "2.0.1"
+dynamic = ["version"]
 description = "A feature-rich python package for interacting with the US Securities and Exchange Commission API: EDGAR"
-authors = [
-    "Nikhil Sunder <nsunder724@gmail.com>"
-]
-license = "AGPL-3.0-or-later"
 readme = "README.md"
-repository = "https://github.com/nikhilxsunder/edgar-sec"
-documentation = "https://nikhilxsunder.github.io/edgar-sec/"
-packages = [{include = "edgar_sec", from = "src"}]
-include = ["src/edgar_sec/py.typed"]
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: GNU Affero General Public License v3",
-    "Operating System :: OS Independent",
-    "Development Status :: 5 - Production/Stable",
-    "Intended Audience :: Financial and Insurance Industry",
-    "Topic :: Office/Business :: Financial :: Investment"
+license = { text = "MIT" }
+authors = [
+    { name = "Nikhil Sunder", email = "nsunder724@gmail.com" },
+    { name = "John Bernardin", email = "jbbernardin725@gmail.com" },
+    { name = "Charlie Tucker", email = "charlietucker1919@gmail.com" },
+    { name = "Jake Schultz", email = "jakeschultz28@gmail.com" }
 ]
+maintainers = [
+    { name = "Nikhil Sunder", email = "nsunder724@gmail.com" },
+    { name = "John Bernardin", email = "jbbernardin725@gmail.com" },
+    { name = "Charlie Tucker", email = "charlietucker1919@gmail.com" },
+    { name = "Jake Schultz", email = "jakeschultz28@gmail.com" }
+]
+requires-python = ">=3.9,<4.0"
 keywords = [
     "edgar", "sec", "api", "finance", "reporting", "economics", "investing",
     "python", "data", "financial-data", "us-securities-and-exchange-commission",
     "cache", "financial analysis", "economic analysis", "data analysis",
-    "data science", "data visualization", "data mining", "data wrangling", "data cleaning"
+    "data science", "data visualization", "data mining", "data wrangling", "data cleaning",
+]
+classifiers = [
+    'Programming Language :: Python',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.9',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx",
+    "tenacity",
+    "cachetools",
+    "asyncache",
 ]
 
-[tool.poetry.dependencies]
-python = ">=3.9, <4.0"
-httpx = "*"
-tenacity = "*"
-cachetools = "*"
-asyncache = "*"
-
-[tool.poetry.group.dev.dependencies]
-types-cachetools = "*"
-pytest = "*"
-pytest-cov = "*"
-pylint = "*"
-mypy = "*"
-bandit = "*"
-pip-audit = "*"
-pre-commit = "*"
-hypothesis = "*"
-sphinx = "*"
-pydata-sphinx-theme = "*"
-sphinx-design = "*"
-sphinx-autodoc-typehints = "*"
-myst-parser = "*"
-linkify-it-py = "* "
-sphinxcontrib-googleanalytics = "*"
-tox = "*"
-pytest-asyncio = "*"
-pytest-mock = "*"
-tomli = "*"
-sphinx-sitemap = "*"
-sphinxext-opengraph = "*"
-matplotlib = "*"
-toml = "*"
-
-[tool.poetry.extras]
+[project.optional-dependencies]
 types = ["types-cachetools"]
 
+[project.urls]
+Repository    = "https://github.com/toros-dev/edgar-sec"
+Documentation = "https://toros-dev.github.io/edgar-sec/"
+Issues        = "https://github.com/toros-dev/edgar-sec/issues"
+Changelog     = "https://github.com/toros-dev/edgar-sec/blob/main/CHANGELOG.md"
+
+# ── Composable dependency groups ─────────────────────────────────────────────
+# Each group is independently installable; `dev` composes all of them.
+# CI jobs use the minimal group they need (e.g. --group test for test runs).
+# uv installs `dev` by default: pass --no-default-groups to get only the group named.
+
+[dependency-groups]
+types = [
+    "types-cachetools",
+]
+test = [
+    "pytest",
+    "pytest-cov",
+    "pytest-asyncio",
+    "pytest-mock",
+    "pytest-socket",
+    "hypothesis",
+    { include-group = "types" },
+]
+lint = [
+    "pylint",
+    "mypy",
+    "bandit",
+    "pip-audit",
+    { include-group = "types" },
+]
+docs = [
+    "sphinx",
+    "pydata-sphinx-theme",
+    "sphinx-design",
+    "sphinx-autodoc-typehints",
+    "myst-parser",
+    "linkify-it-py",
+    "sphinxcontrib-googleanalytics",
+    "sphinx-sitemap",
+    "sphinxext-opengraph",
+    "matplotlib",
+]
+tools = [
+    "pre-commit",
+    "tox",
+    "tox-uv",
+    { include-group = "types" }
+]
+dev = [
+    { include-group = "types" },
+    { include-group = "test" },
+    { include-group = "lint" },
+    { include-group = "docs" },
+    { include-group = "tools" },
+]
+
+# ── uv config ────────────────────────────────────────────────────────────────
+
+[tool.uv]
+managed = true
+
+# ── build ────────────────────────────────────────────────────────────────────
+
+[tool.hatch.version]
+path = "src/edgar_sec/__about__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edgar_sec"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    ".docs",
+    ".github",
+    ".vscode",
+    "assets",
+    "benchmarks",
+    "conda-forge",
+    "conda-recipe",
+    "docs",
+    "examples",
+    "node_modules",
+    "paper",
+    "*.asc",
+    "*.md",
+    "!README.md",
+    "!CHANGELOG.md",
+]
+
+# ── tool configs ─────────────────────────────────────────────────────────────
+
 [tool.mypy]
-files = "edgar_sec"
+files = "src/edgar_sec"
 ignore_missing_imports = true
 
 [tool.pylint]
@@ -79,5 +158,26 @@ ignore-patterns = [".*\\.pyi$"]
 exclude_dirs = ["tests", "docs"]
 
 [tool.pytest.ini_options]
+# --disable-socket: a test that opens a network socket fails, so the suite cannot reach the SEC.
+# --allow-unix-socket: asyncio event loops need a local socket pair.
+addopts = "--cov=src --cov-report=term-missing --cov-report=html --disable-socket --allow-unix-socket"
 testpaths = ["tests"]
 pythonpath = "src"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "tests/*",
+    "*/tests/*",
+]
+
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    '@(typing\.)?overload',
+]

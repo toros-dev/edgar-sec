@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use edgar-sec in your research, please cite it as below."
+type: software
+title: edgar-sec
+abstract: >-
+  edgar-sec is a typed Python client for the SEC EDGAR data API. It covers
+  the four JSON endpoints the SEC publishes at data.sec.gov (submission
+  histories, company concepts, company facts and frames) and returns each
+  response as a dataclass with named, annotated fields. Every call is
+  available in synchronous and asynchronous form on one client, and requests
+  are spaced to stay within the SEC's limit of ten per second. Facts come
+  back as the SEC reported them, each with its tag, period, form and
+  accession number, with no interpretation applied.
+authors:
+  - family-names: Sunder
+    given-names: Nikhil
+    email: nsunder724@gmail.com
+    orcid: "https://orcid.org/0009-0007-3323-1760"
+  - family-names: Bernardin
+    given-names: John
+    email: jbbernardin725@gmail.com
+    orcid: "https://orcid.org/0009-0009-8157-2337"
+  - family-names: Tucker
+    given-names: Charlie
+    email: charlietucker1919@gmail.com
+    orcid: "https://orcid.org/0009-0003-7328-7460"
+  - family-names: Schultz
+    given-names: Jake
+    email: jakeschultz28@gmail.com
+    orcid: "https://orcid.org/0009-0005-1778-2496"
+license: MIT
+repository-code: "https://github.com/toros-dev/edgar-sec"
+url: "https://toros-dev.github.io/edgar-sec/"
+keywords:
+  - SEC EDGAR
+  - EDGAR API
+  - XBRL
+  - company filings
+  - submission histories
+  - company facts
+  - XBRL frames
+  - financial data
+  - API client
+  - rate limiting
+  - asyncio
+  - dataclasses
+  - Python
